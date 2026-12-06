@@ -3,24 +3,14 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { Container, InputGroup, FormControl, Button, Row, Card } from 'react-bootstrap';
 import { useState, useEffect } from 'react';
 
-const CLIENT_ID = "1c6c08a35ed843d4b833d9e14a02ca28";
-const CLIENT_SECRET = "fdbb7958976a491e8d029eb666706af3";
-
 function App() {
   const [searchInput, setSearchInput] = useState("");
   const [accessToken, setAccessToken] = useState("");
   const [albums, setAlbums] = useState([]);
 
-  useEffect(() => {
-    // API ACCESS TOKEN
-    let authParameters = {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: 'grant_type=client_credentials&client_id=' + CLIENT_ID + '&client_secret=' + CLIENT_SECRET
-    }
-    fetch('https://accounts.spotify.com/api/token', authParameters)
+    useEffect(() => {
+    // Token desde la función serverless (el secret nunca llega al navegador)
+    fetch('/api/token')
       .then(result => result.json())
       .then(data => setAccessToken(data.access_token))
   }, [])
@@ -29,7 +19,7 @@ function App() {
   async function search() {
     console.log("Searching for " + searchInput);
 
-    // GET REQUEST FOR ARTIST ID
+    // GET REQUEST FOR ARTIST IDÑ
     let searchParameters = {
       method: 'GET',
       headers: {
